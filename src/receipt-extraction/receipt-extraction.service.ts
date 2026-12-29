@@ -13,7 +13,9 @@ export class ReceiptExtractionService {
   constructor(private readonly anthropic: Anthropic) {}
 
   async extract(pdf: Buffer): Promise<ReceiptExtraction> {
+    
     let response: Awaited<ReturnType<typeof this.requestExtraction>>;
+
     try {
       response = await this.requestExtraction(pdf);
     } catch (error) {

@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ReceiptEnrichmentService } from './receipt-enrichment.service.js';
 import { ReceiptExtractionController } from './receipt-extraction.controller.js';
 import { ReceiptExtractionService } from './receipt-extraction.service.js';
 
@@ -10,6 +11,7 @@ describe('ReceiptExtractionController', () => {
       controllers: [ReceiptExtractionController],
       providers: [
         { provide: ReceiptExtractionService, useValue: { extract: vi.fn() } },
+        { provide: ReceiptEnrichmentService, useValue: { enrich: vi.fn() } },
       ],
     }).compile();
 
