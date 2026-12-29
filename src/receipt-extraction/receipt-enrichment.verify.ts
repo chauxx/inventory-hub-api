@@ -47,9 +47,10 @@ function verifyWebsite(
   }
 
   const host = withoutWww(url.hostname);
+  // A searched subdomain such as about.example.com also proves that example.com exists.
   const wasSearched = results.some((result) => {
     const resultUrl = toUrl(result.url);
-    return !!resultUrl && withoutWww(resultUrl.hostname) === host;
+    return !!resultUrl && `.${resultUrl.hostname}`.endsWith(`.${host}`);
   });
   const names = [name, name.trim().split(/\s+/)[0] ?? ''].map(compact);
   const isNamedAfter = names.some(

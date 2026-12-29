@@ -71,7 +71,12 @@ export class ReceiptEnrichmentService {
         {
           type: 'web_search_20250305',
           name: 'web_search',
-          max_uses: Math.min(MAX_SEARCHES, 2 + 2 * request.products.length),
+          // Searches run one after another, so each one adds to the waiting time.
+          max_uses: Math.min(
+            MAX_SEARCHES,
+            (request.store ? 1 : 0) + 2 * request.products.length,
+          ),
+          user_location: { type: 'approximate', country: 'NO' },
         },
       ],
       output_config: { format: zodOutputFormat(receiptLookupSchema) },

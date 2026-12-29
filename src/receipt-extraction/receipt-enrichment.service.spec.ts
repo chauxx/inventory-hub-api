@@ -11,6 +11,7 @@ describe('ReceiptEnrichmentService', () => {
   const searchResults = [
     { url: 'https://www.elkjop.no/drills', title: 'Drills' },
     { url: 'https://www.bosch.no/gsb-18v', title: 'Bosch GSB 18V drill' },
+    { url: 'https://about.clasohlson.com/en/', title: 'About us' },
   ];
 
   function message(lookup: object, stopReason = 'end_turn') {
@@ -111,6 +112,19 @@ describe('ReceiptEnrichmentService', () => {
       products: [
         { category: null, brandUrl: null, productUrl: null, model: null },
       ],
+    });
+  });
+
+  it('accepts a website when only its subdomain was in the results', async () => {
+    const service = serviceReturning(
+      message({ storeUrl: 'https://www.clasohlson.com', products: [] }),
+    );
+
+    await expect(
+      service.enrich({ ...request, store: 'Clas Ohlson', products: [] }),
+    ).resolves.toEqual({
+      storeUrl: 'https://www.clasohlson.com',
+      products: [],
     });
   });
 
