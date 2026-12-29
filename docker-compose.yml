@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    image: my-nest-app:latest
+    init: true
+    restart: unless-stopped
+    ports:
+      - "3333:3000"
