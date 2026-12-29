@@ -31,6 +31,41 @@
 $ npm install
 ```
 
+## Receipt uploads
+
+Send a PDF as the `file` field in a `multipart/form-data` request to
+`POST /receipt-extraction`. The upload must be no larger than 10 MiB; its content
+is checked for a PDF signature. The API allows requests from the local Angular
+development origin `http://localhost:4200`.
+
+Set `ANTHROPIC_API_KEY` in the server environment before starting the API. The
+optional `ANTHROPIC_MODEL` overrides the default `claude-haiku-5-5`; it must
+support PDF input and structured outputs. Do not put the key in Angular or
+commit it to the repository.
+
+The PDF is sent to Anthropic for analysis, which incurs API charges. The response
+is a draft for the user to review:
+
+```json
+{
+  "purchaseDate": "2026-01-02",
+  "store": "Example store",
+  "orderNumber": null,
+  "products": [
+    { "name": "Example product", "model": null, "brand": null, "quantity": 2, "unitPrice": 49.5 }
+  ]
+}
+```
+
+Missing or uncertain values are `null`; `purchaseDate` is `YYYY-MM-DD`.
+An empty `products` array means no products were identified. Claude's results
+can be incorrect and require user confirmation. NestJS does not store the PDF or
+the extracted data; the existing Angular upload remains responsible for
+Supabase Storage. PDFs must not be password-protected or encrypted.
+
+The endpoint currently has no authentication or rate limiting. Restrict access
+before exposing it publicly: CORS alone does not prevent API use or charges.
+
 ## Compile and run the project
 
 ```bash

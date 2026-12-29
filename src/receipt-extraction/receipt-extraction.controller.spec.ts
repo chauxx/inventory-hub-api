@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ReceiptExtractionController } from './receipt-extraction.controller.js';
+import { ReceiptExtractionService } from './receipt-extraction.service.js';
 
 describe('ReceiptExtractionController', () => {
   let controller: ReceiptExtractionController;
@@ -7,9 +8,14 @@ describe('ReceiptExtractionController', () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ReceiptExtractionController],
+      providers: [
+        { provide: ReceiptExtractionService, useValue: { extract: vi.fn() } },
+      ],
     }).compile();
 
-    controller = module.get<ReceiptExtractionController>(ReceiptExtractionController);
+    controller = module.get<ReceiptExtractionController>(
+      ReceiptExtractionController,
+    );
   });
 
   it('should be defined', () => {
