@@ -2,6 +2,7 @@ services:
   api:
     build: .
     image: my-nest-app:latest
+    pull_policy: build
     init: true
     restart: unless-stopped
     ports:
